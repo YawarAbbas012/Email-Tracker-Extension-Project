@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            width: 320px;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 10px;
+        }
+
+        h3 {
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 95%;
+            padding: 5px;
+            margin-bottom: 5px;
+        }
+
+        button {
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* History Table */
+        .history-list {
+            list-style: none;
+            padding: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            border-bottom: 1px solid #eee;
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .unread {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .read {
+            background: #28a745;
+            color: white;
+        }
+
+        #copyMsg {
+            color: green;
+            font-size: 12px;
+            display: none;
+            text-align: center;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>📧 Mail Tracker</h3>
+
+    <div class="control-panel">
+        <label><b>New Email Subject:</b></label>
+        <input type="text" id="subjectInput" placeholder="e.g. Project Update">
+        <button id="generateBtn">Copy Tracking Pixel</button>
+        <div id="copyMsg">Pixel copied! Paste into email.</div>
+    </div>
+
+    <h4>History & Reports</h4>
+    <ul id="historyList" class="history-list">
+        <li style="color:#777; text-align:center;">Connecting to server...</li>
+    </ul>
+
+    <script src="./socket.io.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>

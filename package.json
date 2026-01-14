@@ -1,0 +1,25 @@
+{
+  "name": "email-tracking-extension",
+  "displayName": "Email Tracking Extension",
+  "description": "A minimal VS Code extension scaffold for the Email Tracking Project",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "activationEvents": [
+    "onCommand:emailTracking.sayHello"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "emailTracking.sayHello",
+        "title": "Email Tracking: Say Hello"
+      }
+    ]
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "useragent": "^2.3.0"
+  }
+}
